@@ -1,0 +1,24 @@
+// Classes and Objects.cpp 
+#include <iostream>
+using namespace std;
+
+class clsPerson
+{
+public:
+    string FarsetNeme;
+    string LastName; 
+    string FullName() 
+    {
+        return FarsetNeme  + " " + LastName;
+    }
+};
+int main()
+{
+    clsPerson Person;
+
+    Person.FarsetNeme = "khaled";
+    Person.LastName = "Daban";
+    cout << Person.FullName() << endl;
+
+    return 0;
+}
