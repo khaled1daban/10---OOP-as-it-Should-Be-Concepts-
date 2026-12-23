@@ -1,0 +1,55 @@
+// Access Specifiers Modifiers
+#include <iostream>
+
+using namespace std;
+class clsPerson 
+{
+private :
+    int Variabl1 = 5;
+
+    int Function1() 
+    {
+        return 40;
+    }
+
+protected:
+    int Variabl2 = 50;
+
+    int Function2()
+    {
+        return 100;
+    }
+
+public:
+    string FirsetName;
+    string LastName;
+
+    string FullName() 
+    {
+        return FirsetName + " " + LastName;
+    }
+
+    float Function3() 
+    {
+        return Function1() * Variabl1 * Variabl2;
+    }
+};
+int main()
+{
+    clsPerson Person1;
+
+    Person1.FirsetName = "khaled";
+    Person1.LastName = "Daban";
+
+    cout << "Person1: " << Person1.FullName() << endl;
+    cout << Person1.Function3() << endl;
+
+
+    clsPerson Person2;
+
+    
+
+
+    return 0;
+}
+
