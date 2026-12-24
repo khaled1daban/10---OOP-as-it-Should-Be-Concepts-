@@ -1,0 +1,59 @@
+// Read Only Property
+
+#include <iostream>
+
+using namespace std;
+class clsPerson
+{
+private:
+    int _ID = 1550;
+    string _FarstName;
+    string _LastName;
+
+public:
+    int ID() 
+    {
+        return _ID;
+    }
+    void SetFarstName(string FarstName)
+    {
+        _FarstName = FarstName;
+    }
+    string FarstName() 
+    {
+        return _FarstName;
+    }
+
+    void SetLastName(string LastName)
+    {
+        _LastName = LastName;
+    }
+    string LastName() 
+    {
+        return _LastName;
+    }
+    string FullName() 
+    {
+        return _FarstName + " " + _LastName;
+    }
+   
+
+};
+int main()
+{
+    clsPerson Person1;
+
+    Person1.SetFarstName("khaled");
+    Person1.SetLastName("Daban");
+
+
+    cout << "ID: " << Person1.ID() << endl;
+
+    cout << "FarstName: " << Person1.FarstName() << endl;
+    cout << "LastName: " << Person1.LastName() << endl;
+    cout << "FullName: " << Person1.FullName() << endl;
+
+
+
+    return 0;
+}
