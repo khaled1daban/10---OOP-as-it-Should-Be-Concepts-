@@ -1,0 +1,110 @@
+// Project 1  Calculator - Requirements
+#include <iostream>
+
+using namespace std;
+class clsCalculator
+{
+private:
+	float _Result = 0;
+	string _LastOperation = "Clear";
+	float _LastNumber = 0;
+	float _PreviousResult = 0;
+
+	bool _IsZero(float Number)
+	{
+		return Number == 0;
+	}
+public :
+	
+
+	
+	void Adding(float Number)
+	{
+		_LastOperation = "Adding";
+		_LastNumber = Number;
+		_PreviousResult = _Result;
+		_Result += Number;
+	}
+	void Subtracting(float Number)
+	{
+		_LastOperation = "Subtracting";
+		_LastNumber = Number;
+		_PreviousResult = _Result;
+		_Result -= Number;
+	}
+	void Multiplying(float Number)
+	{
+		_LastOperation = "Multiplying";
+		_LastNumber = Number;
+		_PreviousResult = _Result;
+		 _Result *= Number;
+	}
+	void Dividing(float Number)
+	{
+		
+		if (_IsZero(Number))
+		{
+			Number = 1;
+		}
+		_LastOperation = "Dividing";
+		_LastNumber = Number;
+		_PreviousResult = _Result;
+	    _Result /= Number;
+		
+		
+	}
+	float GetFinalResults() 
+	{
+		return _Result;
+	}
+	void Clear()
+	{
+		_LastOperation = "Clear";
+		_LastNumber = 0;
+		_PreviousResult = 0;
+		_Result = 0;
+	}
+	void CancelLastOperation() 
+	{
+		_LastNumber = 0;
+		_LastOperation = "Cancelling Last Operation";
+		_Result = _PreviousResult;
+	}
+
+	void PrintResult() 
+	{
+		cout << "Result After " << _LastOperation << " " <<
+			_LastNumber << " is: " << _Result << endl;
+	}
+
+} ;
+int main()
+{
+	clsCalculator Calculator;
+
+	Calculator.Clear();
+	Calculator.Adding(10);
+	Calculator.PrintResult();
+
+	Calculator.Adding(100);
+	Calculator.PrintResult();
+
+	Calculator.Multiplying(20);
+	Calculator.PrintResult();
+
+	Calculator.Dividing(5);
+	Calculator.PrintResult();
+
+	Calculator.Subtracting(200);
+	Calculator.PrintResult();
+
+	Calculator.CancelLastOperation();
+	Calculator.PrintResult();
+
+	Calculator.GetFinalResults();
+	Calculator.PrintResult();
+
+
+	return 0;
+}
+
