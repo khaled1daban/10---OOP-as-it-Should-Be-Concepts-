@@ -1,0 +1,48 @@
+// Static Members
+#include <iostream>
+
+using namespace std;
+class clsA
+{
+public:
+
+	int Var;
+	static int Counter;
+	clsA() 
+	{
+		Counter++;
+	}
+	void print()
+	{
+		cout << "\n Var = " << Var << endl;
+		cout << " Counter = " << Counter << endl;
+
+	}
+
+};
+int clsA::Counter = 0;
+int main()
+{
+
+	clsA A1, A2, A3;
+	A1.Var = 10;
+	A2.Var = 20;
+	A3.Var = 30;
+
+	A1.print();
+	A2.print();
+	A3.print();
+
+
+
+	cout << "\nafter chaning the static member counter in one object: "
+		<< endl;
+	
+	A1.Counter = 500;
+	A1.print();
+	A2.print();
+	A3.print();
+
+	system("pause>0");
+	return 0;
+}
