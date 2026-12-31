@@ -1,0 +1,117 @@
+// Person Exercise - Requirements
+#include <iostream>
+
+using namespace std;
+class clsPerson
+{
+private:
+	int _ID ;
+	string _FerstName;
+	string _LastName;
+	string _Email;
+	string _Phone;
+
+public:
+
+	clsPerson(int ID,string FerstName, string LastName,
+		string Email, string Phone)
+	{
+		_ID = ID;
+		_FerstName = FerstName;
+		_LastName = LastName;
+		_Email = Email;
+		_Phone = Phone;
+
+	}
+
+	int GetID( ) 
+	{
+		return _ID ;
+	}
+
+	void SetFerstName(string FerstName)
+	{
+		_FerstName = FerstName;
+	}
+	string  FerstName()
+	{
+		return _FerstName;
+	}
+
+	void SetLastName(string LastName)
+	{
+		_LastName = LastName;
+	}
+	string LastName()
+	{
+		return _LastName;
+	}
+
+
+	string FullName()
+	{
+		return _FerstName +" " + _LastName;
+	}
+
+	void SetEmail(string Email)
+	{
+		_Email = Email;
+	}
+	string Email()
+	{
+		return _Email;
+	}
+
+	void SetPhone(string Phone)
+	{
+		_Phone = Phone;
+	}
+	string Phone()
+	{
+		return _Phone;
+	}
+
+	void print() 
+	{
+		cout << "Enfo: \n";
+		cout << "____________________________\n";
+		cout << "ID: " << _ID << endl;
+		cout << "FerstName: "<< _FerstName << endl;
+		cout << "LastName: " << _LastName << endl;
+		cout << "FullName: " << FullName() << endl;
+		cout << "Email: " << _Email << endl;
+		cout << "Phone: " << _Phone << endl;
+		cout << "____________________________\n";
+
+
+	}
+
+	void SentEmail(string Subject , string Body)
+	{
+		cout << "\nThe following message sent successfully to email: " 
+			<< _Email << endl;
+		cout << "Subject: " << Subject << endl;
+		cout << "Body: " << Body << endl;
+	}
+	void SentPhon(string Body) 
+	{
+		cout << "\n\nThe following SMS sent successfully to phone. " <<
+			_Phone << endl;
+		cout << Body << endl;
+
+
+	}
+
+
+};
+int main()
+{
+	clsPerson Person1(10,"Khaled", "Daban", "kh@gmail.com", "077837348");
+	Person1.print();
+
+	Person1.SentEmail("Hi", "How are you");
+	Person1.SentPhon("How are you");
+
+	system("pause>0");
+	return 0;
+}
