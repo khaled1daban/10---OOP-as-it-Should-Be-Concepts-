@@ -1,0 +1,155 @@
+// Homework - Employee Exercise
+#include <iostream>
+
+using namespace std;
+class clsEmployee
+{
+private:
+	int _ID;
+	string _FerstName;
+	string _LastName;
+	string _Title;
+	string _Email;
+	string _Phone;
+	int _Salary;
+	string _Department;
+
+public:
+
+	clsEmployee(int ID, string FerstName, string LastName, string Title,
+		string Email, string Phone, int Salary, string Department)
+	{
+		_ID = ID;
+		_FerstName = FerstName;
+		_LastName = LastName;
+		_Title = Title;
+		_Email = Email;
+		_Phone = Phone;
+		_Salary = Salary;
+		_Department = Department;
+	}
+
+	int GetID()
+	{
+		return _ID;
+	}
+
+	void SetFerstName(string FerstName)
+	{
+		_FerstName = FerstName;
+	}
+	string  FerstName()
+	{
+		return _FerstName;
+	}
+
+	void SetLastName(string LastName)
+	{
+		_LastName = LastName;
+	}
+	string LastName()
+	{
+		return _LastName;
+	}
+
+	void SetTitle(string Title)
+	{
+		_Title = Title;
+	}
+	string Title()
+	{
+		return _Title;
+	}
+
+	string FullName()
+	{
+		return _FerstName + " " + _LastName;
+	}
+
+	void SetEmail(string Email)
+	{
+		_Email = Email;
+	}
+	string Email()
+	{
+		return _Email;
+	}
+
+	void SetPhone(string Phone)
+	{
+		_Phone = Phone;
+	}
+	string Phone()
+	{
+		return _Phone;
+	}
+
+	void SetSalary(int Salary)
+	{
+		_Salary = Salary;
+	}
+	int Salary()
+	{
+		return _Salary;
+	}
+
+	void SetDepartment(string Department)
+	{
+		_Department = Department;
+	}
+	string Department()
+	{
+		return _Department;
+	}
+
+	void print()
+	{
+		cout << "Enfo: \n";
+		cout << "____________________________\n";
+		cout << "ID: " << _ID << endl;
+		cout << "FerstName: " << _FerstName << endl;
+		cout << "LastName: " << _LastName << endl;
+		cout << "FullName: " << FullName() << endl;
+		cout << "Title: " << _Title << endl;
+		cout << "Email: " << _Email << endl;
+		cout << "Phone: " << _Phone << endl;
+		cout << "Salary: " << _Salary << endl;
+		cout << "Department: " << _Department << endl;
+
+		cout << "____________________________\n";
+
+
+	}
+
+	void SendEmail(string Subject, string Body)
+	{
+		cout << "\nThe following message sent successfully to email: "
+			<< _Email << endl;
+		cout << "Subject: " << Subject << endl;
+		cout << "Body: " << Body << endl;
+	}
+	void SendSMS(string Body)
+	{
+		cout << "\n\nThe following SMS sent successfully to phone. " <<
+			_Phone << endl;
+		cout << Body << endl;
+
+
+	}
+
+
+};
+int main()
+{
+	clsEmployee Employee1(10, "Khaled", "Daban","Zarqa", "kh@gmail.com", 
+		"077837348",5000,"Programming Department");
+	Employee1.print();
+
+	Employee1.SendEmail("Hi", "How are you");
+	Employee1.SendSMS("How are you");
+
+	system("pause>0");
+	return 0;
+}
+
+
