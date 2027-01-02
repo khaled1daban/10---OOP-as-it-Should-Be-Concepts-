@@ -1,0 +1,184 @@
+// Third Principle  Concept of OOP  Inheritance
+#include <iostream>
+
+using namespace std;
+class clsPerson
+{
+private:
+	int _ID;
+	string _FerstName;
+	string _LastName;
+	string _Email;
+	string _Phone;
+
+public:
+
+	clsPerson()
+	{
+	}
+
+	clsPerson(int ID, string FerstName, string LastName,
+		string Email, string Phone)
+	{
+		_ID = ID;
+		_FerstName = FerstName;
+		_LastName = LastName;
+		_Email = Email;
+		_Phone = Phone;
+
+	}
+
+	int GetID()
+	{
+		return _ID;
+	}
+
+	void SetFerstName(string FerstName)
+	{
+		_FerstName = FerstName;
+	}
+	string  FerstName()
+	{
+		return _FerstName;
+	}
+
+	void SetLastName(string LastName)
+	{
+		_LastName = LastName;
+	}
+	string LastName()
+	{
+		return _LastName;
+	}
+
+
+	string FullName()
+	{
+		return _FerstName + " " + _LastName;
+	}
+
+	void SetEmail(string Email)
+	{
+		_Email = Email;
+	}
+	string Email()
+	{
+		return _Email;
+	}
+
+	void SetPhone(string Phone)
+	{
+		_Phone = Phone;
+	}
+	string Phone()
+	{
+		return _Phone;
+	}
+
+	void print()
+	{
+		cout << "Enfo: \n";
+		cout << "____________________________\n";
+		cout << "ID: " << _ID << endl;
+		cout << "FerstName: " << _FerstName << endl;
+		cout << "LastName: " << _LastName << endl;
+		cout << "FullName: " << FullName() << endl;
+		cout << "Email: " << _Email << endl;
+		cout << "Phone: " << _Phone << endl;
+		cout << "____________________________\n";
+
+
+	}
+
+	void SentEmail(string Subject, string Body)
+	{
+		cout << "\nThe following message sent successfully to email: "
+			<< _Email << endl;
+		cout << "Subject: " << Subject << endl;
+		cout << "Body: " << Body << endl;
+	}
+	void SentSMS(string Body)
+	{
+		cout << "\n\nThe following SMS sent successfully to phone. " <<
+			_Phone << endl;
+		cout << Body << endl;
+
+
+	}
+
+
+};
+
+class clsEmployee :public clsPerson 
+{
+private :
+	string _Title;
+	float _Salary;
+	string _Department;
+
+public:
+
+	void SetTitle(string Title)
+	{
+		_Title = Title;
+	}
+	string Title()
+	{
+		return _Title;
+	}
+	void SetSalary(float Salary)
+	{
+		_Salary = Salary;
+	}
+	float Salary()
+	{
+		return _Salary;
+	}
+
+	void SetDepartment(string Department)
+	{
+		_Department = Department;
+	}
+	string Department()
+	{
+		return _Department;
+	}
+
+
+};
+
+int main()
+{
+	
+	clsPerson Person1(10, "Khaled", "Daban", "kh@gmail.com", "077837348");
+	Person1.print();
+
+	Person1.SentEmail("Hi", "How are you");
+	Person1.SentSMS("How are you");
+	
+	cout << "\n\n\n";
+
+	clsEmployee Employee1;
+
+
+	Employee1.SetFerstName("Khaled");
+	Employee1.SetLastName("Daban");
+	Employee1.FullName();
+	Employee1.SetEmail("kh@gmail.com");
+	Employee1.SetPhone("077837348");
+
+
+	Employee1.print();
+	
+
+	Employee1.SetSalary(5000);
+	cout << "Salary is: " << Employee1.Salary();
+	
+
+	system("pause>0");
+	return 0;
+}
+/*
+(10, "Khaled", "Daban","Zarqa", "kh@gmail.com",
+		"077837348",5000,"Programming Department");
+*/
